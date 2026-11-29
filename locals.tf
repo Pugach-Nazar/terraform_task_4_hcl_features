@@ -1,12 +1,18 @@
+
 locals {
   vm_names = [
     "vm-1",
     "vm-2"
   ]
 
-  network_interfaces = {
+  nic_names = [
     for name in local.vm_names :
-    name => "${var.prefix}-${name}-nic"
+    "${var.prefix}-${name}-nic"
+  ]
+
+  network_interfaces = {
+    for index, name in local.vm_names :
+    name => local.nic_names[index]
   }
 
   network_security_rules = [
